@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="ArkLagFixer.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Width="500" Height="600">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <StackPanel Grid.Row="0" Margin="0,0,0,20">
+            <TextBlock x:Name="TitleText" FontSize="28" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,0,0,5"
+                       Text="ARK ASA Lag Fixer"/>
+            <TextBlock FontSize="12" Foreground="Gray" HorizontalAlignment="Center" TextWrapping="Wrap">
+                Eliminate stuttering and 5-step freezes
+            </TextBlock>
+        </StackPanel>
+
+        <!-- Status Panel -->
+        <Border Grid.Row="1" Background="#F3F3F3" CornerRadius="8" Padding="15" Margin="0,0,0,20">
+            <StackPanel>
+                <TextBlock x:Name="StatusText" TextWrapping="Wrap" FontSize="14" 
+                           Text="Status: Waiting for ARK: Survival Ascended..." 
+                           HorizontalAlignment="Center"/>
+                <ProgressRing x:Name="StatusProgress" IsActive="False" Width="20" Height="20" 
+                              HorizontalAlignment="Center" Margin="0,10,0,0"/>
+                <TextBlock x:Name="StatusDetails" TextWrapping="Wrap" FontSize="11" 
+                           Foreground="Gray" HorizontalAlignment="Center" Margin="0,5,0,0"
+                           Visibility="Collapsed"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Main Content -->
+        <ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Auto">
+            <StackPanel>
+                <!-- Process Detection -->
+                <Button x:Name="BtnFindGame" Content="Locate ARK Process" 
+                        Click="BtnFindGame_Click" HorizontalAlignment="Stretch" 
+                        Height="45" FontSize="14" Margin="0,0,0,12"/>
+
+                <!-- Apply Fix -->
+                <Button x:Name="BtnApplyFix" Content="Apply Performance Boost" 
+                        Click="BtnApplyFix_Click" IsEnabled="False" 
+                        HorizontalAlignment="Stretch" Height="45" FontSize="14" Margin="0,0,0,12"/>
+
+                <!-- INI Editor -->
+                <Button x:Name="BtnEditIni" Content="Optimize GameUserSettings.ini" 
+                        Click="BtnEditIni_Click" HorizontalAlignment="Stretch" 
+                        Height="45" FontSize="14" Margin="0,0,0,12"/>
+
+                <!-- Refresh Process -->
+                <Button x:Name="BtnRefresh" Content="Refresh Process Status" 
+                        Click="BtnRefresh_Click" HorizontalAlignment="Stretch" 
+                        Height="35" FontSize="12" Margin="0,0,0,12"/>
+
+                <!-- Status Indicators -->
+                <Border Background="#E8F5E9" CornerRadius="6" Padding="12" Margin="0,10,0,0">
+                    <StackPanel>
+                        <TextBlock FontWeight="Bold" FontSize="13" Margin="0,0,0,8">
+                            Applied Fixes:
+                        </TextBlock>
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                <TextBlock x:Name="StatusPriority" Text="Priority Boost" FontSize="12" Margin="0,0,8,0"/>
+                                <TextBlock x:Name="StatusPriorityCheck" Text="" FontSize="12" Visibility="Collapsed"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                <TextBlock x:Name="StatusGpu" Text="GPU Preference" FontSize="12" Margin="0,0,8,0"/>
+                                <TextBlock x:Name="StatusGpuCheck" Text="" FontSize="12" Visibility="Collapsed"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,6">
+                                <TextBlock x:Name="StatusGameMode" Text="Game Mode Disabled" FontSize="12" Margin="0,0,8,0"/>
+                                <TextBlock x:Name="StatusGameModeCheck" Text="" FontSize="12" Visibility="Collapsed"/>
+                            </StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock x:Name="StatusIni" Text="INI Optimized" FontSize="12" Margin="0,0,8,0"/>
+                                <TextBlock x:Name="StatusIniCheck" Text="" FontSize="12" Visibility="Collapsed"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </Border>
+
+                <!-- Options -->
+                <StackPanel Margin="0,15,0,0">
+                    <CheckBox x:Name="ChkAutoStart" Content="Enable auto-start on Windows login" 
+                              Checked="ChkAutoStart_Checked" Unchecked="ChkAutoStart_Unchecked" Margin="0,0,0,10"/>
+                    <CheckBox x:Name="ChkAutoMonitor" Content="Auto-monitor and apply fixes when ARK starts" 
+                              Checked="ChkAutoMonitor_Checked" Unchecked="ChkAutoMonitor_Unchecked" IsChecked="True" Margin="0,0,0,10"/>
+                    <CheckBox x:Name="ChkBackupIni" Content="Backup INI file before editing" 
+                              Checked="ChkBackupIni_Checked" Unchecked="ChkBackupIni_Unchecked" IsChecked="True"/>
+                </StackPanel>
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Footer -->
+        <TextBlock Grid.Row="3" FontSize="10" Foreground="Gray" 
+                   HorizontalAlignment="Center" Margin="0,15,0,0" TextWrapping="Wrap">
+            PlayNexus // © 2025 Nortaq
+        </TextBlock>
+    </Grid>
+</Window>
+
